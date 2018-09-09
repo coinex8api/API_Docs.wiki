@@ -14,232 +14,159 @@ CoinPea为用户提供了一套全新的API，可以帮用户快速接入CoinPea
 ### 合法请求结构
 基于安全考虑，所有的 API 请求都必须进行签名运算。一个合法的请求由以下几部分组成：
 
-    API 访问密钥（AccessKey） 您申请的API Key。
-    签名方法（SignatureMethod） 用户计算签名的基于哈希的协议，此处使用 HmacSHA256。
-    时间戳（Timestamp） 您发出请求的时间 。在请求中包含此值有助于防止第三方截取您的请求。
-    随机字符串（nonce） 请求的唯一标识。在请求中包含此值有助于防止第三方截取您的请求，防止重放攻击。
-    签名 签名计算得出的值，用于确保签名有效和未被篡改 
-  
+    API 访问密钥（AccessKey）   您申请的API Key。
+    签名方法（SignatureMetho）  用户计算签名的基于哈希的协议，此处使用 HmacSHA256。
+    时间戳（Timestamp）         您发出请求的时间 。在请求中包含此值有助于防止第三方截取您的请求。
+    随机字符串（nonce）         请求的唯一标识。在请求中包含此值有助于防止第三方截取您的请求，防止重放攻击。
+    签名                       签名计算得出的值，用于确保签名有效和未被篡改 
 例：</br>
 https://www.coinpea.com/coinex-interface/coinex-interface/api/v1/account/assets?timestamp=1530864522611&nonce=5bl727&accessKey=eoxxxxxxxxxxxxxxxxxxSoi3xxxxxxxxxANSbsXcP&signature=calculated value
 
+
 ### 签名运算
-API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确保请求未被更改，我们会要求用户在每个请求中带上签名，来校验参数或参数值在传输途中是否发生了更改。
-计算签名所需的步骤：
-1.	按照请求参数名的字母升序排列非空请求参数（这里包含AccessKey，不包含signature和secretKey），使用URL键值对的格式（即key1=value1&key2=value2…）拼接成字符串stringA；
-2.	在stringA最后拼接上Secretkey得到字符串stringSignTemp；
-3.	对stringSignTemp进行HmacSHA256运算，得到signature值。
+API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确保请求未被更改，我们会要求用户在每个请求中带上签名，来校验参数或参数值在传输途中是否发生了更改。    
+   
+**计算签名所需的步骤:**
+* 1.按照请求参数名的字母升序排列非空请求参数（这里包含AccessKey，不包含signature和secretKey），使用URL键值对的格式（即key1=value1&key2=value2…）拼接成字符串stringA;     
+* 2.在stringA最后拼接上Secretkey得到字符串stringSignTemp;    
+* 3.对stringSignTemp进行HmacSHA256运算，得到signature值。
+
 ### 请求说明
-1.访问地址 https://www.coinpea.com</br>
-2.在请求路径前都加上项目路径/coinex-interface</br>
-3.所有请求参数请按照 API 说明进行参数封装。</br>
-4.将封装好参数的 API 请求通过 POST 或 GET 的方式提交到服务器。</br>
-5.CoinPea处理请求，并返回相应的 JSON 格式结果。</br>
-6.请使用https请求</br>
-7.请求头中header设置成en_US，返回英文msg;默认或者设置成zh_CN，返回中文简体msg。</br>
-8.请求中交易对名称和币种名称不区分大小写。</br>
-9.请求时间格式统一为yyyy-MM-dd。</br>
+* 1.访问地址 https://www.coinpea.com</br>
+* 2.在请求路径前都加上项目路径/coinex-interface</br>
+* 3.所有请求参数请按照 API 说明进行参数封装。</br>
+* 4.将封装好参数的 API 请求通过 POST 或 GET 的方式提交到服务器。</br>
+* 5.CoinPea处理请求，并返回相应的 JSON 格式结果。</br>
+* 6.请使用https请求</br>
+* 7.请求头中header设置成en_US，返回英文msg;默认或者设置成zh_CN，返回中文简体msg。</br>
+* 8.请求中交易对名称和币种名称不区分大小写。</br>
+* 9.请求时间格式统一为yyyy-MM-dd。</br>
 
 ### API Reference
 ### 接口列表
-接口数据类型
-请求方法
-类型
-描述
-接口安全
-配置信息
-/api/v1/basic/coinpairs
-GET
-获取已开启的交易对信息，包括价格小数点位数、数量小数点位数
-需要ApiKey
-配置信息
-/api/v1/basic/systemclock
-GET
-获取当前系统时间
-需要ApiKey
-市场行情
-/api/v1/market/tickers
-GET
-查询行情
-需要ApiKey
-市场行情
-/api/v1/market/kline
-GET
-查询K线
-需要ApiKey
-市场行情
-/api/v1/market/depth
-GET
-查询深度
-需要ApiKey
-市场行情
-/api/v1/market/trades
-GET
-获取成交记录
-需要ApiKey
-交易信息
-/api/v1/order/new
-POST
-委托下单
-需要ApiKey+签名
-交易信息
-/api/v1/order/cancel
-POST
-取消委托
-需要ApiKey+签名
-交易信息
-/api/v1/order/{orderId}
-GET
-获取某个委托
-需要ApiKey+签名
-交易信息
-/api/v1/order/latest
-GET
-查询当前委托
-需要ApiKey+签名
-交易信息
-/api/v1/order/history
-GET
-查询历史委托
-需要ApiKey+签名
-交易信息
-/api/v1/order/filled
-GET
-查询用户成交记录
-需要ApiKey+签名
-资产信息
-/api/v1/account/assets
-GET
-获取账户资产列表
-需要ApiKey+签名
+接口数据类型|请求方法|类型|描述|接口安全|
+-----------|--------|---------|--------|---------|
+配置信息|/api/v1/basic/coinpairs|GET|获取已开启的交易对信息，包括价格小数点位数、数量小数点位数|需要ApiKey
+配置信息|/api/v1/basic/systemclock|GET|获取当前系统时间|需要ApiKey
+市场行情|/api/v1/market/tickers|GET|查询行情|需要ApiKey
+市场行情|/api/v1/market/kline|GET|查询K线|需要ApiKey
+市场行情|/api/v1/market/depth|GET|查询深度|需要ApiKey
+市场行情|/api/v1/market/trades|GET|获取成交记录|需要ApiKey
+交易信息|/api/v1/order/new|POST|委托下单|需要ApiKey+签名
+交易信息|/api/v1/order/cancel|POST|取消委托|需要ApiKey+签名
+交易信息|/api/v1/order/{orderId}|GET|获取某个委托|需要ApiKey+签名
+交易信息|/api/v1/order/latest|GET|查询当前委托|需要ApiKey+签名
+交易信息|/api/v1/order/history|GET|查询历史委托|需要ApiKey+签名
+交易信息|/api/v1/order/filled|GET|查询用户成交记录|需要ApiKey+签名
+资产信息|/api/v1/account/assets|GET|获取账户资产列表|需要ApiKey+签名
 
-在调用接口时，请添加get参数。key为accessKey，value为网页上申请的api key。Key为timestamp，value为当前系统时间戳。Key为nonce,value为随机字符串。Key为signature，value为计算得到的签名。计算签名方式请参考上述签名认证。
-（注：secretKey不参与参数传输，仅作为计算签名使用，请妥善保管。）
-
-例：
-
+在调用接口时，请添加get参数。key为accessKey，value为网页上申请的api key。Key为timestamp，value为当前系统时间戳。Key为nonce,value为随机字符串。Key为signature，value为计算得到的签名。计算签名方式请参考上述签名认证。       
+**（注：secretKey不参与参数传输，仅作为计算签名使用，请妥善保管。）**       
+例：      
 https://www.coinpea.com/coinex-interface/api/v1/account/assets?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=ok1iie&signature=0264197b2810443b5a29308eddbf3d79&timestamp=1532164460267
 
-配置信息
-GET  /api/v1/basic/coinpairs  获取已开启的交易对信息
-请求参数:
-字段
-备注
-是否必须
-accessKey
-api_key
-是
-响应数据:
-参数名称
-描述
-是否必须
-status
-状态码
-是
-msg
-响应信息描述
-是
-data
-响应数据
-否
+### 配置信息
+GET  /api/v1/basic/coinpairs  获取已开启的交易对信息     
+请求参数:      
+
+字段|备注|是否必须|
+-----|------|------|
+accessKey|api_key|是 
+    
+响应数据: 
+
+参数名称|描述|是否必须|
+-----|------|------|
+status|状态码|是
+msg|响应信息描述|是
+data|响应数据|否
 
 data说明:
 
-"data": [
-{
+    "data": [
+     {
 		"name": 名称,
 		"pricePrecision": 价格精度,
 		"quantityPrecision": 数量精度
-	}
-]
+	 }
+    ]
 
 
-请求响应示例：
-/* /api/v1/basic/coinpairs?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP
-*/
-{
-	"status": 1,
-	"msg": "查询所有交易对成功",
-	"data": [{
-		"name": "ETH/BTC",
-		"pricePrecision": 6,
-		"quantityPrecision": 4
-	}
-//more data here
-]
-}
-/*	/api/v1/basic/coinpairs		*/
-{
-	"status": 801,
-	"msg": "accessKey is not provided"
-}
+请求响应示例：     
 
-GET /api/v1/basic/systemclock 获取系统当前时间
+    /* /api/v1/basic/coinpairs?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP
+    */
+    {
+	    "status": 1,
+	    "msg": "查询所有交易对成功",
+	    "data": [{
+		    "name": "ETH/BTC",
+		    "pricePrecision": 6,
+		    "quantityPrecision": 4
+	    }
+    //more data here
+    ]
+    }
+    /*	    /api/v1/basic/coinpairs		*/
+    {
+	    "status": 801,
+	    "msg": "accessKey is not provided"
+    }
+
+GET /api/v1/basic/systemclock 获取系统当前时间     
+
+请求参数:     
+
+字段|备注|是否必须|
+-----|------|-----|
+accessKey|api_key|是
+
+响应数据:      
+
+参数名称|描述|是否必须|
+------|-------|------|
+status|状态码|是
+msg|响应信息描述|是
+data|响应数据|否
+
+data说明：     
+    "data": 系统当前时间戳
+
+请求响应例子：   
+
+    /* /api/v1/basic/systemclock?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP	
+    */
+    {
+	    "status": 1,
+	    "msg": "获取系统时间成功",
+	    "data": 1531535781791
+    }
+    /*	    /api/v1/basic/systemclock 	*/
+    {
+	    "status": 801,
+	    "msg": "accessKey is not provided"
+    }
+
+### 市场行情
+GET  /api/v1/market/tickers 获取行情     
 请求参数:
-字段
-备注
-是否必须
-accessKey
-api_key
-是
+
+字段|备注|是否必须|
+-----|------|------|
+accessKey|api_key|是
+coinPair|交易对名称 如果传值（例: ETH/BTC）,查询这个交易对的行情；如果不传值，查询所有交易对的行情|否
+
 响应数据:
-参数名称
-描述
-是否必须
-status
-状态码
-是
-msg
-响应信息描述
-是
-data
-响应数据
-否
+
+参数名称|描述|是否必须|
+------|-----|-----|
+status|状态码|是
+msg|响应信息描述|是
+data|响应数据|否
 
 data说明：
-"data": 系统当前时间戳
 
-请求响应例子：
-/* /api/v1/basic/systemclock?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP	
-*/
-{
-	"status": 1,
-	"msg": "获取系统时间成功",
-	"data": 1531535781791
-}
-/*	/api/v1/basic/systemclock 	*/
-{
-	"status": 801,
-	"msg": "accessKey is not provided"
-}
-
-市场行情
-GET  /api/v1/market/tickers 获取行情
-请求参数:
-字段
-备注
-是否必须
-accessKey
-api_key
-是
-coinPair
-交易对名称 如果传值（例: ETH/BTC）,查询这个交易对的行情；如果不传值，查询所有交易对的行情
-否
-响应数据:
-参数名称
-描述
-是否必须
-status
-状态码
-是
-msg
-响应信息描述
-是
-data
-响应数据
-否
-data说明：
-"data": [{
+    "data": [{
 		"coinPair": 交易对名称,
 		"newPrice": 最新价格,
 		"priceIncrease": 24小时涨幅,
@@ -247,12 +174,14 @@ data说明：
 		"bottomPrice": 24小时最低价格,
 		"gross": 24小时交易总额,
 		"grossVolume": 24小时交易总量
-	}]
+    }]
+
 请求响应例子：
-/*	
-/api/v1/market/tickers?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP
-*/
-{
+
+    /*	
+    /api/v1/market/tickers?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP
+    */
+    {
 	"status": 1,
 	"msg": "操作成功",
 	"data": [{
@@ -264,12 +193,12 @@ data说明：
 		"gross": 0,
 		"grossVolume": 0
 	}
-//more data here
-]
-}
-/*	/api/v1/market/tickers?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&coinPair=LTC/BTC
-*/
-{
+    //more data here
+    ]
+    }
+    /*	  /api/v1/market/tickers?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&coinPair=LTC/BTC
+    */
+    {
 	"status": 1,
 	"msg": "操作成功",
 	"data": [{
@@ -281,45 +210,34 @@ data说明：
 		"gross": 0,
 		"grossVolume": 0
 	}]
-}
-/*	/api/v1/market/tickers?coinPair=LTC/BTC	*/
-{
+    }
+    /*	/api/v1/market/tickers?coinPair=LTC/BTC	*/
+    {
 	"status": 801,
 	"msg": "accessKey is not provided"
-}
+    }
 
-GET  /api/v1/market/kline 获取K线
-请求参数:
-字段
-备注
-是否必须
-accessKey
-api_key
-是
-limit
-要几条，1-1000，不传默认150
-否
-coinPair
-交易对名称(例:LTC/BTC)
-是
-period
-K线类型，取值[1min,5min]
-是
-响应数据:
-参数名称
-描述
-是否必须
-status
-状态码
-是
-msg
-响应信息描述
-是
-data
-响应数据
-否
+GET  /api/v1/market/kline 获取K线     
+请求参数:    
+
+字段|备注|是否必须|
+----|----|----|
+accessKey|api_key|是
+limit|要几条，1-1000，不传默认150|否
+coinPair|交易对名称(例:LTC/BTC)|是
+period|K线类型，取值[1min,5min]|是
+
+响应数据:     
+
+参数名称|描述|是否必须|
+-----|-----|-----|
+status|状态码|是
+msg|响应信息描述|是
+data|响应数据|否
+
 data说明：
-"data": [{
+
+    "data": [{
 		"time": 时间,
 		"open": 开盘价格,
 		"high": 最高价格,
@@ -327,12 +245,15 @@ data说明：
 		"close": 收盘价格,
 		"quantity": 成交量
 	}
-]
+    ]
+
 请求响应例子：
-/*	
-/api/v1/market/kline?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&coinPair=EOS/BTC&period=1min
-*/
-{
+
+    /*	
+    /api/v1/market/kline? 
+     accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&coinPair=EOS/BTC&period=1min
+    */
+    {
 	"status": 1,
 	"msg": "操作成功",
 	"data": [{
@@ -343,55 +264,51 @@ data说明：
 		"close": 0.1,
 		"quantity": 0
 	},
-//more data here
-]
-}
-/*
-/api/v1/market/kline?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&coinPair=EOS/BTC&period=min
-*/
-{
+    //more data here
+    ]
+    }
+    /*
+    /api/v1/market/kline? 
+    accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&coinPair=EOS/BTC&period=min
+    */
+    {
 	"status": 60027,
 	"msg": "不合法k线类型"
-}
-/* /api/v1/market/kline?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&limit=1001&coinPair=EOS/BTC&period=1min 
-*/
-{
+    }
+    /* /api/v1/market/kline? 
+    accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&limit=1001&coinPair=EOS/BTC&period=1min 
+    */
+    {
 	"status": 60026,
 	"msg": "不合法记录数，正常范围:[1,1000]"
-}
-/* /api/v1/market/kline?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&limit=1&period=1min
-*/
-{
+    }
+    /* /api/v1/market/kline?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&limit=1&period=1min
+    */
+    {
 	"status": 60028,
 	"msg": "交易对名称不能为空"
-}
+    }
 
 GET  /api/v1/market/depth 获取深度
+
 请求参数:
-字段
-备注
-是否必须
-accessKey
-api_key
-是
-coinPair
-交易对名称（例: EOS/ETH）
-是
+
+字段|备注|是否必须|
+------|-------|------|
+accessKey|api_key|是
+coinPair|交易对名称（例: EOS/ETH）|是
+
 响应数据:
-参数名称
-描述
-是否必须
-status
-状态码
-是
-msg
-响应信息描述
-是
-data
-响应数据
-否
+
+参数名称|描述|是否必须|
+------|------|-----|
+status|状态码|是
+msg|响应信息描述|是
+data|响应数据|否
+
 data说明：
-"data": {
+
+    "data": {
 		"coinPair": 交易对名称,
 		"asks": [{                  卖方深度
 			"price": 挂单价格,
@@ -402,11 +319,13 @@ data说明：
 			"quantity": 剩余数量
 		}]
 	}
+
 请求响应例子：
-/*	
-/api/v1/market/depth?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&coinPair=EOS/ETH
-*/
-{
+
+    /*	
+    /api/v1/market/depth?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&coinPair=EOS/ETH
+    */
+    {
 	"status": 1,
 	"msg": "操作成功",
 	"data": {
@@ -415,63 +334,46 @@ data说明：
 			"price": "1.000000",
 			"quantity": "1.0000"
 		}
-//more data here
-],
+    //more data here
+    ],
 		"bids": [{
 			"price": "1.000000",
 			"quantity": "1.0000"
 		},
-//more data here
-]
+    //more data here
+    ]
 	}
-}
-/*	
-/api/v1/market/depth?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP
-*/
-{
+    }
+    /*	
+    /api/v1/market/depth?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP
+    */
+    {
 	"status": 60028,
 	"msg": "交易对名称不能为空"
-}
+    }
 
-GET  /api/v1/market/trades 获取成交记录
-请求参数:
-字段
-备注
-是否必须
-accessKey
-api_key
-是
-limit
-要几条，1-200，不传默认200
-否
-startTime
-开始时间(格式：yyyy-MM-dd)
-否
-endTime
-结束时间(格式：yyyy-MM-dd)
-否
-coinPair
-交易对名称(例:EOS:ETH)
-是
-direction
-交易方向，0买，1卖
-否
-响应数据:
-参数名称
-描述
-是否必须
-status
-状态码
-是
-msg
-响应信息描述
-是
-data
-响应数据
-否
-data说明：
-"data": [
-{
+GET  /api/v1/market/trades 获取成交记录     
+请求参数:     
+字段|备注|是否必须|
+-----|-----|-----|
+accessKey|api_key|是
+limit|要几条，1-200，不传默认200|否
+startTime|开始时间(格式：yyyy-MM-dd)|否
+endTime|结束时间(格式：yyyy-MM-dd)|否
+coinPair|交易对名称(例:EOS:ETH)|是
+direction|交易方向，0买，1卖|否
+
+响应数据:      
+参数名称|描述|是否必须|
+-----|-----|-----|
+status|状态码|是
+msg|响应信息描述|是
+data|响应数据|否
+
+data说明：    
+
+    "data": [
+    {
          "id ": 成交记录id,
 		"coinPair ": 交易对名称,
 		"price": 成交价格,
@@ -479,12 +381,14 @@ data说明：
 		"time": 成交时间,
 		"direction": 成交方向 0买 1卖
 	}
-]
+    ]
 
 请求响应例子：
-/*	/api/v1/market/trade?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&endTime=2018-07-06&coinPair=EOS/ETH&startTime=2018-06-27	
-*/
-{
+
+    /*	/api/v1/market/trade?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&endTime=2018-07- 
+    06&coinPair=EOS/ETH&startTime=2018-06-27	
+    */
+    {
 	"status": 1,
 	"msg": "操作成功",
 	"data": [{
@@ -495,120 +399,89 @@ data说明：
 		" time": 1530032107000,
 		"direction": 0
 	}
-//more data here
-]
-}
-/*	
-/api/v1/market/trade?endTime=2018-07-06&coinPair=EOS/ETH&startTime=2018-06-27
-*/
-{
+    //more data here
+    ]
+    }
+    /*	
+    /api/v1/market/trade?endTime=2018-07-06&coinPair=EOS/ETH&startTime=2018-06-27
+    */
+    {
 	"status": 801,
 	"msg": "accessKey is not provided"
-}
+    }
 
-交易信息
-POST /api/v1/order/new 委托下单
-请求参数:
-字段
-备注
-是否必须
-timestamp
-当前时间戳
-是
-accessKey
-api_key
-是
-nonce
-随机字符串
-是
-signature
-签名
-是
-coinPair
-交易对名称(例: EOS/ETH)
-是
-price
-价格
-是
-quantity
-数量
-是
-direction
-交易方向，0买，1卖
-是
-响应数据:
-参数名称
-描述
-是否必须
-status
-状态码
-是
-msg
-响应信息描述
-是
-data
-响应数据
-否
-data说明：
-"data": {
+交易信息    
+POST /api/v1/order/new 委托下单   
+ 
+请求参数:    
+字段|备注|是否必须|
+-----|------|-----|
+timestamp|当前时间戳|是
+accessKey|api_key|是
+nonce|随机字符串|是
+signature|签名|是
+coinPair|交易对名称(例: EOS/ETH)|是
+price|价格|是
+quantity|数量|是
+direction|交易方向，0买，1卖|是
+
+响应数据:    
+参数名称|描述|是否必须|
+----|-----|-----|
+status|状态码|是
+msg|响应信息描述|是
+data|响应数据|否
+
+data说明：    
+
+    "data": {
 		"dealId": 委托单id
-}
-请求响应例子：
-/*  /api/v1/order/new	*/
-{
+    }
+    请求响应例子：
+    /*  /api/v1/order/new	*/
+    {
 	"status": 1,
 	"msg": "操作成功",
 	"data": {
 		"dealId": 115317156395661
 	}
-}
-/*	/api/v1/order/new 	*/
-{
+    }
+    /*	/api/v1/order/new 	*/
+    {
 	"status": 809,
 	"msg": "signature is not valid"
-}
+    }
 
-POST /api/v1/order/cancel 取消委托
-请求参数:
-字段
-备注
-是否必须
-timestamp
-当前时间戳
-是
-accessKey
-api_key
-是
-nonce
-随机字符串
-是
-signature
-签名
-是
-id
-委托单id
-是
+POST /api/v1/order/cancel 取消委托     
+
+请求参数:     
+字段|备注|是否必须|
+-----|-----|-----|
+timestamp|当前时间戳|是
+accessKey|api_key|是
+nonce|随机字符串|是
+signature|签名|是
+id|委托单id|是
+
 响应数据:
-参数名称
-描述
-是否必须
-status
-状态码
-是
-msg
-响应信息描述
-是
+
+参数名称|描述|是否必须|
+----|-----|------|
+status|状态码|是
+msg|响应信息描述|是
+
 请求响应例子：
-/*	/api/v1/order/cancel	*/
-{
+
+    /*	/api/v1/order/cancel	*/
+    {
 	"status": 1,
 	"msg": "操作成功"
-}
-/*	/api/v1/order/cancel	*/
-{
+    }
+    /*	/api/v1/order/cancel	*/
+    {
 	"status": 809,
 	"msg": "signature is not valid"
-}
+    }
 
 GET  /api/v1/order/{id} 获取单个委托单详情
 请求参数:
