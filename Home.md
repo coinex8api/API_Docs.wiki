@@ -1,15 +1,17 @@
 ## REST API 简介
 CoinPea为用户提供了一套全新的API，可以帮用户快速接入CoinPea的交易系统，实现程序化交易。
-通过API可以实现以下功能：
+通过API可以实现以下功能：   
+
 * 配置信息查询
 * 市场行情查询
 * 交易信息查询
-* 资产信息查询
-签名认证
-安全认证
+* 资产信息查询  
+
+### 签名认证
+### 安全认证
 目前关于apikey申请和修改，请在“个人中心 - API管理”页面进行相关操作。其中AccessKey为API 访问密钥，SecretKey为用户对请求进行签名的密钥（仅申请并平台审核通过后可见）。
 重要提示：这两个密钥与账号安全紧密相关，无论何时都请勿向其它人透露。
-合法请求结构
+### 合法请求结构
 基于安全考虑，所有的 API 请求都必须进行签名运算。一个合法的请求由以下几部分组成：
 
 API 访问密钥（AccessKey） 您申请的API Key。
@@ -19,24 +21,25 @@ API 访问密钥（AccessKey） 您申请的API Key。
 签名 签名计算得出的值，用于确保签名有效和未被篡改
 例：
 https://www.coinpea.com/coinex-interface/coinex-interface/api/v1/account/assets?timestamp=1530864522611&nonce=5bl727&accessKey=eoxxxxxxxxxxxxxxxxxxSoi3xxxxxxxxxANSbsXcP&signature=calculated value
-签名运算
+### 签名运算
 API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确保请求未被更改，我们会要求用户在每个请求中带上签名，来校验参数或参数值在传输途中是否发生了更改。
 计算签名所需的步骤：
 1.	按照请求参数名的字母升序排列非空请求参数（这里包含AccessKey，不包含signature和secretKey），使用URL键值对的格式（即key1=value1&key2=value2…）拼接成字符串stringA；
 2.	在stringA最后拼接上Secretkey得到字符串stringSignTemp；
 3.	对stringSignTemp进行HmacSHA256运算，得到signature值。
-请求说明
-1.	访问地址 https://www.coinpea.com
-2.	在请求路径前都加上项目路径/coinex-interface
-3.	所有请求参数请按照 API 说明进行参数封装。
-4.	将封装好参数的 API 请求通过 POST 或 GET 的方式提交到服务器。
-5.	CoinPea处理请求，并返回相应的 JSON 格式结果。
-6.	请使用https请求
-7.	请求头中header设置成en_US，返回英文msg;默认或者设置成zh_CN，返回中文简体msg。
-8.	请求中交易对名称和币种名称不区分大小写。
-9.	请求时间格式统一为yyyy-MM-dd。
-API Reference
-接口列表
+### 请求说明
+1.访问地址 https://www.coinpea.com</br>
+2.在请求路径前都加上项目路径/coinex-interface</br>
+3.所有请求参数请按照 API 说明进行参数封装。</br>
+4.将封装好参数的 API 请求通过 POST 或 GET 的方式提交到服务器。</br>
+5.CoinPea处理请求，并返回相应的 JSON 格式结果。</br>
+6.请使用https请求</br>
+7.请求头中header设置成en_US，返回英文msg;默认或者设置成zh_CN，返回中文简体msg。</br>
+8.请求中交易对名称和币种名称不区分大小写。</br>
+9.请求时间格式统一为yyyy-MM-dd。</br>
+
+### API Reference
+### 接口列表
 接口数据类型
 请求方法
 类型
