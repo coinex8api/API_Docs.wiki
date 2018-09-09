@@ -14,13 +14,15 @@ CoinPea为用户提供了一套全新的API，可以帮用户快速接入CoinPea
 ### 合法请求结构
 基于安全考虑，所有的 API 请求都必须进行签名运算。一个合法的请求由以下几部分组成：
 
-API 访问密钥（AccessKey） 您申请的API Key。
-签名方法（SignatureMethod） 用户计算签名的基于哈希的协议，此处使用 HmacSHA256。
-时间戳（Timestamp） 您发出请求的时间 。在请求中包含此值有助于防止第三方截取您的请求。
-随机字符串（nonce） 请求的唯一标识。在请求中包含此值有助于防止第三方截取您的请求，防止重放攻击。
-签名 签名计算得出的值，用于确保签名有效和未被篡改
-例：
+      API 访问密钥（AccessKey） 您申请的API Key。
+      签名方法（SignatureMethod） 用户计算签名的基于哈希的协议，此处使用 HmacSHA256。
+      时间戳（Timestamp） 您发出请求的时间 。在请求中包含此值有助于防止第三方截取您的请求。
+      随机字符串（nonce） 请求的唯一标识。在请求中包含此值有助于防止第三方截取您的请求，防止重放攻击。
+      签名 签名计算得出的值，用于确保签名有效和未被篡改 
+
+例：</br>
 https://www.coinpea.com/coinex-interface/coinex-interface/api/v1/account/assets?timestamp=1530864522611&nonce=5bl727&accessKey=eoxxxxxxxxxxxxxxxxxxSoi3xxxxxxxxxANSbsXcP&signature=calculated value
+
 ### 签名运算
 API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确保请求未被更改，我们会要求用户在每个请求中带上签名，来校验参数或参数值在传输途中是否发生了更改。
 计算签名所需的步骤：
