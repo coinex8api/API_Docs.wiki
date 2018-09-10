@@ -416,6 +416,7 @@ data说明：
 POST /api/v1/order/new 委托下单   
  
 请求参数:    
+
 字段|备注|是否必须|
 -----|------|-----|
 timestamp|当前时间戳|是
@@ -428,6 +429,7 @@ quantity|数量|是
 direction|交易方向，0买，1卖|是
 
 响应数据:    
+
 参数名称|描述|是否必须|
 ----|-----|-----|
 status|状态码|是
@@ -457,6 +459,7 @@ data说明：
 POST /api/v1/order/cancel 取消委托     
 
 请求参数:     
+
 字段|备注|是否必须|
 -----|-----|-----|
 timestamp|当前时间戳|是
@@ -474,16 +477,16 @@ msg|响应信息描述|是
 
 请求响应例子：
 
-    /*	/api/v1/order/cancel	*/
-    {
-	"status": 1,
-	"msg": "操作成功"
-    }
-    /*	/api/v1/order/cancel	*/
-    {
-	"status": 809,
-	"msg": "signature is not valid"
-    }
+     /*	 /api/v1/order/cancel	*/
+     {
+	 "status": 1,
+	 "msg": "操作成功"
+     }
+     /*	 /api/v1/order/cancel	*/
+     {
+	 "status": 809,
+	 "msg": "signature is not valid"
+     }
 
 GET  /api/v1/order/{id} 获取单个委托单详情
 
@@ -523,17 +526,16 @@ data说明：
     "time": 委托时间
 	}
 
-请求响应例子：    
-
-    /*	    /api/v1/order/115317145432508? 
- accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=j4p6ol&signature=edc393cf5d61ca4363f06e011f250d3a&timestamp=1532155990072	
-    */
-    {
-	"status": 1,
-	"msg": "操作成功",
-	"data": {
-         "id": "815323420064329",
-		"coinPair": "ETH/BTC",
+请求响应例子:   
+ 
+        /*	   /api/v1/order/115317145432508?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=j4p6ol&signature=edc393cf5d61ca4363f06e011f250d3a&timestamp=1532155990072	
+       */
+       {
+	   "status": 1,
+	   "msg": "操作成功",
+	   "data": {
+           "id": "815323420064329",
+	 	"coinPair": "ETH/BTC",
 		"coinSymbol": "ETH",
 		"currencySymbol": "BTC",
 		"direction": 0,
@@ -544,16 +546,15 @@ data说明：
 		"dealPercent": "100.00%",
 		"leftQuantity": "0.0000",
 		"status": 1,
-          "time": 1531535781791
-	    }
-    }
-    /*	    /api/v1/order/115317145432508? 
-accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=88lhy3&signature=219c598a5876ff1cf87dffc7d2dfe466&timestamp=1532156109248	*/
-    {
-	    "status": 809,
-	    "msg": "signature is not valid"
-    }
-
+           "time": 1531535781791
+	     }
+      }
+         /*	      /api/v1/order/115317145432508?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=88lhy3&signature=219c598a5876ff1cf87dffc7d2dfe466&timestamp=1532156109248	*/
+        {
+	     "status": 809,
+	     "msg": "signature is not valid"
+        }
+  
 
 GET  /api/v1/order/latest 获取当前委托记录    
 
@@ -600,12 +601,13 @@ data说明：
     ]
 
     请求响应例子：
-    /*    	/api/v1/order/latest? accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=cg7l27&coinPair=ETH/BTC&signature=d32024e34fa6cee0b7d8d3d08af57d17&timestamp=1532159156722
-    */
-    {
-	"status": 1,
-	"msg": "操作成功",
-	"data": [{
+
+      /*    	 /api/v1/order/latest? accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=cg7l27&coinPair=ETH/BTC&signature=d32024e34fa6cee0b7d8d3d08af57d17&timestamp=1532159156722
+     */
+     {
+	 "status": 1,
+	 "msg": "操作成功",
+	 "data": [{
          "id": "115317143318292",
          "coinPair": "ETH/BTC",
 		"coinSymbol": "ETH",
@@ -618,18 +620,18 @@ data说明：
 		"dealPercent": "0.00%",
 		"leftQuantity": "1.0000",
 		"status": 1,
-    "time": 1531535781791
-	},
-    //more data here
-    ]
-    }
-    /*	    /api/v1/order/latest? 
-nonce=31g1so&coinPair=ETH/BTC&signature=09f1de964adf4d47f42e9ad6a34af8bf&timestamp=1532159400708
-    */
-    {
+     "time": 1531535781791
+           },
+     //more data here
+     ]
+     }
+     /*	     /api/v1/order/latest? 
+     nonce=31g1so&coinPair=ETH/BTC&signature=09f1de964adf4d47f42e9ad6a34af8bf&timestamp=1532159400708
+     */
+      {
 	"status": 801,
 	"msg": "accessKey is not provided"
-    }
+     }
 
 GET  /api/v1/order/history 获取历史委托记录
 
@@ -743,31 +745,35 @@ data说明：
         	}
     ]
 
-请求响应例子：
-
-    /*	    /api/v1/order/filled?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&endTime=2018-07-06&nonce=kh0m9f&coinPair=EOS/ETH&signature=7573b7281dbd8cd4c8dd186d38122a58&startTime=2018-06-27&timestamp=1532162959223&direction=0	
-    */
-    {
-	"status": 1,
-	"msg": "操作成功",
-	"data": [{
-    "id": "815315474767366",
+请求响应例子：    
+       /*     /api/v1/order/filled? 
+       accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&endTime=2018-07- 
+       06&nonce=kh0m9f&coinPair=EOS/ETH&signature=7573b7281dbd8cd4c8dd186d38122a58&startTime=2018-06- 
+       27&timestamp=1532162959223&direction=0	
+       */
+      {
+	 "status": 1,
+	 "msg": "操作成功",
+	 "data": [{
+      "id": "815315474767366",
 		"coinPair": "EOS/ETH",
 		"price": "10.000000",
 		"quantity": "1.0000",
 		"time": 1530032107000,
 		"direction": 0
-	}
-    //more data here
-    ]
-    }
-    /*	
-    /api/v1/order/filled?endTime=2018-07-06&nonce=7j4e0v&coinPair=EOS/ETH&signature=e82314dce52556c3270618fa29a6d9bf&startTime=2018-06-27&timestamp=1532163248468&direction=0
-    */
-    {
-	"status": 801,
-	"msg": "accessKey is not provided"
-    }
+	  }
+      //more data here
+      ]
+      }
+      /*	
+      /api/v1/order/filled?endTime=2018-07- 
+      06&nonce=7j4e0v&coinPair=EOS/ETH&signature=e82314dce52556c3270618fa29a6d9bf&startTime=2018-06- 
+      27&timestamp=1532163248468&direction=0
+      */
+      {
+	  "status": 801,
+  	  "msg": "accessKey is not provided"
+      }
 
 ## 资产信息
 GET  /api/v1/account/assets 获取用户资产    
@@ -800,30 +806,29 @@ data说明：
 	    }
     ] 
 
-请求响应示例：
+请求响应示例：   
 
-    /*	
-    /api/v1/account/assets? 
-accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=ok1iie&signature=0264197b2810443b5a29308eddbf3d79&timestamp=1532164460267	
-    */
-    {
-	"status": 1,
-	"msg": "操作成功",
-	"data": [{
+     /*	
+     /api/v1/account/assets?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=ok1iie&signature=0264197b2810443b5a29308eddbf3d79&timestamp=1532164460267	
+     */
+     {
+	 "status": 1,
+	 "msg": "操作成功",
+	 "data": [{
 		"coin": "ETH",
 		"available": "9983.00000000",
 		"frozen": "7.00000000"
 	    }
-    //more data here
-    ]
-    }
-    /*	
-    /api/v1/account/assets?nonce=e111is&signature=be136277d368109eb7dc01eca3c6f4db&timestamp=1532164551137	
-    */
-    {
-	"status": 801,
-	"msg": "accessKey is not provided"
-    }
+     //more data here
+     ]
+     }
+     /*	
+     /api/v1/account/assets?nonce=e111is&signature=be136277d368109eb7dc01eca3c6f4db&timestamp=1532164551137	
+     */
+     {
+	  "status": 801,
+ 	  "msg": "accessKey is not provided"
+     }
 
 ### 状态码 status
 每次调用接口时，可能获得正确或错误的返回码，开发者可以根据返回码信息调试接口，排查错误。
