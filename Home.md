@@ -20,7 +20,7 @@ CoinPea为用户提供了一套全新的API，可以帮用户快速接入CoinPea
     随机字符串（nonce）         请求的唯一标识。在请求中包含此值有助于防止第三方截取您的请求，防止重放攻击。
     签名                       签名计算得出的值，用于确保签名有效和未被篡改 
 例：</br>
-https://www.coinpea.com/coinex-interface/coinex-interface/api/v1/account/assets?timestamp=1530864522611&nonce=5bl727&accessKey=eoxxxxxxxxxxxxxxxxxxSoi3xxxxxxxxxANSbsXcP&signature=calculated value
+https://www.coinex8.com/coinex-interface/coinex-interface/api/v1/account/assets?timestamp=1530864522611&nonce=5bl727&accessKey=eoxxxxxxxxxxxxxxxxxxSoi3xxxxxxxxxANSbsXcP&signature=calculated value
 
 
 ### 签名运算
@@ -32,7 +32,7 @@ API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确
 * 3.对stringSignTemp进行HmacSHA256运算，得到signature值。
 
 ### 请求说明
-* 1.访问地址 https://www.coinpea.com</br>
+* 1.访问地址 https://www.coinex8.com</br>
 * 2.在请求路径前都加上项目路径/coinex-interface</br>
 * 3.所有请求参数请按照 API 说明进行参数封装。</br>
 * 4.将封装好参数的 API 请求通过 POST 或 GET 的方式提交到服务器。</br>
@@ -63,7 +63,7 @@ API 请求在通过 Internet 发送的过程中极有可能被篡改。为了确
 在调用接口时，请添加get参数。key为accessKey，value为网页上申请的api key。Key为timestamp，value为当前系统时间戳。Key为nonce,value为随机字符串。Key为signature，value为计算得到的签名。计算签名方式请参考上述签名认证。       
 **（注：secretKey不参与参数传输，仅作为计算签名使用，请妥善保管。）**       
 例：      
-https://www.coinpea.com/coinex-interface/api/v1/account/assets?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=ok1iie&signature=0264197b2810443b5a29308eddbf3d79&timestamp=1532164460267
+https://www.coinex8.com/coinex-interface/api/v1/account/assets?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=ok1iie&signature=0264197b2810443b5a29308eddbf3d79&timestamp=1532164460267
 
 ## 配置信息
 GET  /api/v1/basic/coinpairs  获取已开启的交易对信息     
