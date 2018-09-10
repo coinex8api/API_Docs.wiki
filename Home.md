@@ -354,6 +354,7 @@ data说明：
 
 GET  /api/v1/market/trades 获取成交记录     
 请求参数:     
+
 字段|备注|是否必须|
 -----|-----|-----|
 accessKey|api_key|是
@@ -364,6 +365,7 @@ coinPair|交易对名称(例:EOS:ETH)|是
 direction|交易方向，0买，1卖|否
 
 响应数据:      
+
 参数名称|描述|是否必须|
 -----|-----|-----|
 status|状态码|是
@@ -484,40 +486,28 @@ msg|响应信息描述|是
     }
 
 GET  /api/v1/order/{id} 获取单个委托单详情
+
 请求参数:
-字段
-备注
-是否必须
-timestamp
-当前时间戳
-是
-accessKey
-api_key
-是
-nonce
-随机字符串
-是
-signature
-签名
-是
-id
-委托单id
-是
+
+字段|备注|是否必须|
+------|-------|-------|
+timestamp|当前时间戳|是
+accessKey|api_key|是
+nonce|随机字符串|是
+signature|签名|是
+id|委托单id|是
+
 响应数据:
-参数名称
-描述
-是否必须
-status
-状态码
-是
-msg
-响应信息描述
-是
-data
-响应数据
-否
+
+参数名称|描述|是否必须|
+------|------|------|
+status|状态码|是
+msg|响应信息描述|是
+data|响应数据|否
+
 data说明：
-"data": {
+
+    "data": {
          "id": 委托单id,
 		"coinPair": 交易对,
 		"coinSymbol": 交易币种,
@@ -530,13 +520,15 @@ data说明：
 		"dealPercent": 成交百分比,
 		"leftQuantity": 未成交数量,
 		"status": 状态 1未成交 2部分成交 3完全成交 4撤销,
-"time": 委托时间
+    "time": 委托时间
 	}
 
-请求响应例子：
-/*	/api/v1/order/115317145432508?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=j4p6ol&signature=edc393cf5d61ca4363f06e011f250d3a&timestamp=1532155990072	
-*/
-{
+请求响应例子：    
+
+    /*	    /api/v1/order/115317145432508? 
+ accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=j4p6ol&signature=edc393cf5d61ca4363f06e011f250d3a&timestamp=1532155990072	
+    */
+    {
 	"status": 1,
 	"msg": "操作成功",
 	"data": {
@@ -553,65 +545,45 @@ data说明：
 		"leftQuantity": "0.0000",
 		"status": 1,
           "time": 1531535781791
-	}
-}
-/*	/api/v1/order/115317145432508?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=88lhy3&signature=219c598a5876ff1cf87dffc7d2dfe466&timestamp=1532156109248	*/
-{
-	"status": 809,
-	"msg": "signature is not valid"
-}
+	    }
+    }
+    /*	    /api/v1/order/115317145432508? 
+accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=88lhy3&signature=219c598a5876ff1cf87dffc7d2dfe466&timestamp=1532156109248	*/
+    {
+	    "status": 809,
+	    "msg": "signature is not valid"
+    }
 
 
-GET  /api/v1/order/latest 获取当前委托记录
-请求参数:
-字段
-备注
-是否必须
-timestamp
-当前时间戳
-是
-accessKey
-api_key
-是
-nonce
-随机字符串
-是
-signature
-签名
-是
-limit
-要几条，[1,100],不传默认100
-是
-startTime
-开始时间，格式：yyyy-MM-dd
-否
-endTime
-结束时间，格式：yyyy-MM-dd
-否
-coinPair
-交易对名称(例：ETH/BTC)
-是
-direction
-交易方向，0买，1卖
-否
+GET  /api/v1/order/latest 获取当前委托记录    
+
+请求参数:    
+
+字段|备注|是否必须|
+------|-------|-------|
+timestamp|当前时间戳|是
+accessKey|api_key|是
+nonce|随机字符串|是
+signature|签名|是
+limit|要几条，[1,100],不传默认100|是
+startTime|开始时间，格式：yyyy-MM-dd|否
+endTime|结束时间，格式：yyyy-MM-dd|否
+coinPair|交易对名称(例：ETH/BTC)|是
+direction|交易方向，0买，1卖|否
+
 响应数据:
-参数名称
-描述
-是否必须
-status
-状态码
-是
-msg
-响应信息描述
-是
-data
-响应数据
-否
 
-data说明：
-"data": [
-{
-"id": 委托单id,
+参数名称|描述|是否必须|
+-----|------|-------|
+status|状态码|是
+msg|响应信息描述|是
+data|响应数据|否
+
+data说明：    
+
+    "data": [
+    {
+    "id": 委托单id,
          "coinPair": 交易对,
 		"coinSymbol": 交易币种,
 		"currencySymbol": 定价币种,
@@ -622,15 +594,15 @@ data说明：
 		"successQuantity": 已成交数量,
 		"dealPercent": 成交百分比,
 		"leftQuantity": 未成交数量,
-"status": 委托状态 1未成交 2部分成交 3完全成交 4撤销,
-"time": 委托时间
-	}
-]
+    "status": 委托状态 1未成交 2部分成交 3完全成交 4撤销,
+    "time": 委托时间
+	   }
+    ]
 
-请求响应例子：
-/*	/api/v1/order/latest?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=cg7l27&coinPair=ETH/BTC&signature=d32024e34fa6cee0b7d8d3d08af57d17&timestamp=1532159156722
-*/
-{
+    请求响应例子：
+    /*    	/api/v1/order/latest? accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=cg7l27&coinPair=ETH/BTC&signature=d32024e34fa6cee0b7d8d3d08af57d17&timestamp=1532159156722
+    */
+    {
 	"status": 1,
 	"msg": "操作成功",
 	"data": [{
@@ -646,64 +618,45 @@ data说明：
 		"dealPercent": "0.00%",
 		"leftQuantity": "1.0000",
 		"status": 1,
-"time": 1531535781791
+    "time": 1531535781791
 	},
-//more data here
-]
-}
-/*	/api/v1/order/latest?nonce=31g1so&coinPair=ETH/BTC&signature=09f1de964adf4d47f42e9ad6a34af8bf&timestamp=1532159400708
-*/
-{
+    //more data here
+    ]
+    }
+    /*	    /api/v1/order/latest? 
+nonce=31g1so&coinPair=ETH/BTC&signature=09f1de964adf4d47f42e9ad6a34af8bf&timestamp=1532159400708
+    */
+    {
 	"status": 801,
 	"msg": "accessKey is not provided"
-}
+    }
+
 GET  /api/v1/order/history 获取历史委托记录
+
 请求参数:
-字段
-备注
-是否必须
-timestamp
-当前时间戳
-是
-accessKey
-api_key
-是
-nonce
-随机字符串
-是
-signature
-签名
-是
-limit
-要几条，[1,100],不传默认100
-是
-startTime
-开始时间
-否
-endTime
-结束时间
-否
-coinPair
-交易对名称(例：ETH/BTC)
-是
-direction
-交易方向，0买，1卖
-否
+
+字段|备注|是否必须|
+------|------|------|
+timestamp|当前时间戳|是
+accessKey|api_key|是
+nonce|随机字符串|是
+signature|签名|是
+limit|要几条，[1,100],不传默认100|是
+startTime|开始时间|否
+endTime|结束时间|否
+coinPair|交易对名称(例：ETH/BTC)|是
+direction|交易方向，0买，1卖|否
+
 响应数据:
-参数名称
-描述
-是否必须
-status
-状态码
-是
-msg
-响应信息描述
-是
-data
-响应数据
-否
-data说明：
-"data": [{
+
+参数名称|描述|是否必须|
+-----|------|------|
+status|状态码|是
+msg|响应信息描述|是
+data|响应数据|否
+
+    data说明：
+    "data": [{
          “id”:委托记录id,
          "coinPair": 交易对,
 		"coinSymbol": 交易币种,
@@ -716,13 +669,14 @@ data说明：
 		"dealPercent": 成交百分比,
 		"dealPrice": 成交均价,
 		"dealMoney": 已成交金额,
-"status":委托状态 1未成交 2部分成交 3完全成交 4撤销,
-"time": 委托时间
+    "status":委托状态 1未成交 2部分成交 3完全成交 4撤销,
+    "time": 委托时间
 	}]
 
 请求响应例子：
-/*	/api/v1/order/history?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&endTime=2018-07-06&nonce=8aw5cw&coinPair=EOS/ETH&signature=b706de536d26a07ff4ea61d36db1081c&startTime=2018-06-27&timestamp=1532161334713&direction=0	*/
-{
+
+    /*	   /api/v1/order/history?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&endTime=2018-07-06&nonce=8aw5cw&coinPair=EOS/ETH&signature=b706de536d26a07ff4ea61d36db1081c&startTime=2018-06-27&timestamp=1532161334713&direction=0	*/
+    {
 	"status": 1,
 	"msg": "操作成功",
 	"data": [{
@@ -739,248 +693,180 @@ data说明：
 		"dealPrice": "10.000000",
 		"dealMoney": "20.000000",
 		"status": 3,
-"time": 1531535781791
+    "time": 1531535781791
 	}
-//more data here
-]
-}
-/*	
-/api/v1/order/history?endTime=2018-07-06&nonce=8kx597&coinPair=EOS/ETH&signature=d28dd124aa5560defcb50dbdbd1e3fd3&startTime=2018-06-27&timestamp=1532161708916&direction=0
-*/
-{
+    //more data here
+    ]
+    }
+    /*	
+    /api/v1/order/history?endTime=2018-07- 06&nonce=8kx597&coinPair=EOS/ETH&signature=d28dd124aa5560defcb50dbdbd1e3fd3&startTime=2018-06-27&timestamp=1532161708916&direction=0
+    */
+    {
 	"status": 801,
 	"msg": "accessKey is not provided"
-}
+    }
 
 GET  /api/v1/order/filled 获取用户成交记录
+
 请求参数:
-字段
-备注
-是否必须
-timestamp
-当前时间戳
-是
-accessKey
-api_key
-是
-nonce
-随机字符串
-是
-signature
-签名
-是
-limit
-要几条，[1-200]，不传默认200
-否
-startTime
-开始时间，格式：yyyy-MM-dd
-否
-endTime
-结束时间，格式：yyyy-MM-dd
-否
-coinPair
-交易对名称(例:EOS:ETH)
-是
-direction
-交易方向，0买，1卖
-否
+
+字段|备注|是否必须|
+-----|-----|-----|
+timestamp|当前时间戳|是
+accessKey|api_key|是
+nonce|随机字符串|是
+signature|签名|是
+limit|要几条，[1-200]，不传默认200|否
+startTime|开始时间，格式：yyyy-MM-dd|否
+endTime|结束时间，格式：yyyy-MM-dd|否
+coinPair|交易对名称(例:EOS:ETH)|是
+direction|交易方向，0买，1卖|否
+
 响应数据:
-参数名称
-描述
-是否必须
-status
-状态码
-是
-msg
-响应信息描述
-是
-data
-响应数据
-否
+
+参数名称|描述|是否必须|
+------|------|------|
+status|状态码|是
+msg|响应信息描述|是
+data|响应数据|否
+
 data说明：
-"data": [
-{
+
+    "data": [
+    {
          "id": 成交记录id,
 		"coinPair": 交易对名称,
 		"price": 成交价格,
 		"quantity": 成交数量,
 		"time": 成交时间,
 		"direction": 成交方向 0买 1卖
-	}
-]
+        	}
+    ]
 
 请求响应例子：
-/*	/api/v1/order/filled?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&endTime=2018-07-06&nonce=kh0m9f&coinPair=EOS/ETH&signature=7573b7281dbd8cd4c8dd186d38122a58&startTime=2018-06-27&timestamp=1532162959223&direction=0	
-*/
-{
+
+    /*	    /api/v1/order/filled?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&endTime=2018-07-06&nonce=kh0m9f&coinPair=EOS/ETH&signature=7573b7281dbd8cd4c8dd186d38122a58&startTime=2018-06-27&timestamp=1532162959223&direction=0	
+    */
+    {
 	"status": 1,
 	"msg": "操作成功",
 	"data": [{
-"id": "815315474767366",
+    "id": "815315474767366",
 		"coinPair": "EOS/ETH",
 		"price": "10.000000",
 		"quantity": "1.0000",
 		"time": 1530032107000,
 		"direction": 0
 	}
-//more data here
-]
-}
-/*	
-/api/v1/order/filled?endTime=2018-07-06&nonce=7j4e0v&coinPair=EOS/ETH&signature=e82314dce52556c3270618fa29a6d9bf&startTime=2018-06-27&timestamp=1532163248468&direction=0
-*/
-{
+    //more data here
+    ]
+    }
+    /*	
+    /api/v1/order/filled?endTime=2018-07-06&nonce=7j4e0v&coinPair=EOS/ETH&signature=e82314dce52556c3270618fa29a6d9bf&startTime=2018-06-27&timestamp=1532163248468&direction=0
+    */
+    {
 	"status": 801,
 	"msg": "accessKey is not provided"
-}
-资产信息
-GET  /api/v1/account/assets 获取用户资产
-请求参数
-字段
-备注
-是否必填
-timestamp
-当前时间戳
-是
-accessKey
-api_key
-是
-nonce
-随机字符串
-是
-signature
-签名
-是
-coin
-币种名称(例：ETH)
-否
-响应数据：
-参数名称
-描述
-是否必填
-status
-状态码
-是
-msg
-响应信息描述
-是
-data
-响应数据
-否
+    }
+
+### 资产信息
+GET  /api/v1/account/assets 获取用户资产    
+
+请求参数 
+
+字段|备注|是否必填|
+-----|------|------|
+timestamp|当前时间戳|是
+accessKey|api_key|是
+nonce|随机字符串|是
+signature|签名|是
+coin|币种名称(例：ETH)|否
+
+响应数据：    
+
+参数名称|描述|是否必填|
+-----|-----|-----|
+status|状态码|是
+msg|响应信息描述|是
+data|响应数据|否
 
 data说明：
-"data": [
-{
+
+    "data": [
+    {
 		"coin": 币种简称,
 		"available": 账户可用资产,
 		"frozen": 账户冻结资产
-	}
-] 
+	    }
+    ] 
 
 请求响应示例：
-/*	
-/api/v1/account/assets?accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=ok1iie&signature=0264197b2810443b5a29308eddbf3d79&timestamp=1532164460267	
-*/
-{
+
+    /*	
+    /api/v1/account/assets? 
+accessKey=eoCmCQCSVg2dtezoZYHBKBh0IySoi3eQ9igzwa2YhuIU2cnI22nksk4LANSbsXcP&nonce=ok1iie&signature=0264197b2810443b5a29308eddbf3d79&timestamp=1532164460267	
+    */
+    {
 	"status": 1,
 	"msg": "操作成功",
 	"data": [{
 		"coin": "ETH",
 		"available": "9983.00000000",
 		"frozen": "7.00000000"
-	}
-//more data here
-]
-}
-/*	
-/api/v1/account/assets?nonce=e111is&signature=be136277d368109eb7dc01eca3c6f4db&timestamp=1532164551137	
-*/
-{
+	    }
+    //more data here
+    ]
+    }
+    /*	
+    /api/v1/account/assets?nonce=e111is&signature=be136277d368109eb7dc01eca3c6f4db&timestamp=1532164551137	
+    */
+    {
 	"status": 801,
 	"msg": "accessKey is not provided"
-}
+    }
 
-状态码 status
+### 状态码 status
 每次调用接口时，可能获得正确或错误的返回码，开发者可以根据返回码信息调试接口，排查错误。
 
-状态码
-描述
-0
-网络错误，请稍后重试
-801
-缺少accessKey参数
-802
-accessKey不合法
-803
-缺少timestamp参数
-804
-timestamp请求已超时
-805
-缺少nonce参数
-806
-nonce+timestamp不能重复
-807
-secretKey未配置，请联系客服
-808
-缺少signature参数
-809
-signature不匹配
-810
-api功能未授权，请核查接口权限
-811
-今日签名错误次数已达上限，请明天继续!
-812
-接口请求太频繁
-813
-ip地址已划入黑名单
-814
-ip地址不在白名单中
-815
-未绑定域名
-816
-当前域名不允许访问
-40034
-币种暂未开放，敬请期待
-50001
-金额不足，请充值后交易
-50002
-交易数量和金额都不能小于0
-50003
-委托记录不存在
-50004
-委托记录状态已经变更
-60019
-交易类型不合法
-60026
-不合法记录数，正常范围:[1,1000]
-60027
-不合法的k线类型
-60028
-交易对名称不能为空
-60029
-不合法记录数，正常范围:[1,200]
-60030
-委托价格不能为空
-60031
-委托数量不能为空
-60032
-委托单id不能为空
-60033
-当前页码不能为空
-60034
-每页条数不能为空
-60035
-时间格式错误，正确格式为：yyyy-MM-dd
-60036
-不合法记录数，正常范围:[1,100]
-60037
-价格精度不合法，精度为：
-60038
-数量精度不合法，精度为：
-60039
-价格格式错误
-60040
-数量格式错误
-91001
-用户状态异常，请联系管理员
+状态码|描述|
+----|-----|
+0|网络错误，请稍后重试
+801|缺少accessKey参数
+802|accessKey不合法
+803|缺少timestamp参数
+804|timestamp请求已超时
+805|缺少nonce参数
+806|nonce+timestamp不能重复
+807|secretKey未配置，请联系客服
+808|缺少signature参数
+809|signature不匹配
+810|api功能未授权，请核查接口权限
+811|今日签名错误次数已达上限，请明天继续!
+812|接口请求太频繁
+813|ip地址已划入黑名单
+814|ip地址不在白名单中
+815|未绑定域名
+816|当前域名不允许访问
+40034|币种暂未开放，敬请期待
+50001|金额不足，请充值后交易
+50002|交易数量和金额都不能小于0
+50003|委托记录不存在
+50004|委托记录状态已经变更
+60019|交易类型不合法
+60026|不合法记录数，正常范围:[1,1000]
+60027|不合法的k线类型
+60028|交易对名称不能为空
+60029|不合法记录数，正常范围:[1,200]
+60030|委托价格不能为空
+60031|委托数量不能为空
+60032|委托单id不能为空
+60033|当前页码不能为空
+60034|每页条数不能为空
+60035|时间格式错误，正确格式为：yyyy-MM-dd
+60036|不合法记录数，正常范围:[1,100]
+60037|价格精度不合法，精度为：
+60038|数量精度不合法，精度为：
+60039|价格格式错误
+60040|数量格式错误
+91001|用户状态异常，请联系管理员
 
